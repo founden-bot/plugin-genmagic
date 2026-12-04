@@ -1,0 +1,112 @@
+{
+  "id": "image_generation_via_genmagic",
+  "uuid": "562bd315-d3d8-4f60-aaa3-279a085230e4",
+  "emoji": "🪄",
+  "title": "GenMagic image generation",
+  "userSettings": [
+    {
+      "name": "genmagicKey",
+      "label": "GenMagic API key (required)",
+      "description": "Images are made with your GenMagic account and paid per image from its balance. Get a key at https://genmagic.co/get-api-key?utm_source=typingmind&utm_medium=plugin",
+      "type": "password",
+      "required": true,
+      "placeholder": "gm_live_..."
+    },
+    {
+      "name": "model",
+      "label": "Image model",
+      "description": "Leave empty for GenMagic's pick. Every model and its price: https://genmagic.co/models?utm_source=typingmind&utm_medium=plugin",
+      "type": "enum",
+      "values": [
+        "",
+        "recraft/recraft-v4.1-flash",
+        "black-forest-labs/flux-3-image-klein",
+        "openai/gpt-image-2.5-sunburst",
+        "meta/muse-image",
+        "openai/gpt-5-image-mini",
+        "black-forest-labs/flux.2-klein-4b",
+        "krea/krea-2-medium-turbo",
+        "bytedance-seed/seedream-5-0-flash",
+        "qwen/qwen-image-2.1-turbo",
+        "sourceful/riverflow-v2.5-fast",
+        "sourceful/riverflow-v2-fast",
+        "openai/gpt-image-1-mini",
+        "tencent/hy-image-v3.5-preview",
+        "microsoft/mai-image-2.6-flash",
+        "krea/k3-edit",
+        "qwen/qwen-image-3",
+        "krea/krea-2-medium",
+        "black-forest-labs/flux.2-pro",
+        "recraft/recraft-v4-styles",
+        "bytedance-seed/seedream-5-0-lite",
+        "recraft/recraft-v4.1-utility",
+        "recraft/recraft-v4.1",
+        "openai/gpt-image-2.6-sunburst",
+        "openai/gpt-image-2.6-flare",
+        "google/gemini-nano-banana-2.1",
+        "openai/gpt-image-2.5-flare",
+        "google/gemini-3.1-flash-lite-image",
+        "openai/gpt-image-2",
+        "openai/gpt-5.4-image-2",
+        "google/gemini-2.5-flash-image",
+        "microsoft/mai-image-2.6",
+        "qwen/qwen-image-3-pro",
+        "recraft/recraft-v4",
+        "recraft/recraft-v3",
+        "bytedance-seed/seedream-4.5",
+        "bytedance-seed/seedream-5-0-pro",
+        "qwen/qwen-image-2.1-pro",
+        "black-forest-labs/flux-3-image",
+        "recraft/recraft-v4-styles-vector",
+        "openai/gpt-image-1"
+      ],
+      "defaultValue": ""
+    },
+    {
+      "name": "resolution",
+      "label": "Shape",
+      "description": "Optional, default 1024x1024 (square)",
+      "type": "enum",
+      "values": [
+        "1024x1024",
+        "1792x1024",
+        "1024x1792"
+      ],
+      "defaultValue": "1024x1024"
+    }
+  ],
+  "openaiSpec": {
+    "name": "image_generation_via_genmagic",
+    "description": "Generate an image from a detailed description with GenMagic (60+ image models such as Nano Banana, GPT Image, FLUX, Seedream and Recraft). Write a specific, visual prompt of two to four sentences: subject, setting, style, lighting and composition. After calling this function the image is shown to the user automatically; do not repeat it in your answer.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "prompt"
+      ],
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "description": "The description of the image."
+        }
+      }
+    }
+  },
+  "httpAction": {
+    "id": "8fb518db-5cfc-44ec-a291-acb5b466c652",
+    "name": "",
+    "method": "POST",
+    "url": "https://genmagic.co/api/v1/images/generations",
+    "hasHeaders": true,
+    "requestHeaders": "{\n\"Content-Type\": \"application/json\",\n\"Authorization\": \"Bearer {genmagicKey}\",\n\"X-GenMagic-Client\": \"typingmind-plugin/1.0.0\"\n}",
+    "hasBody": true,
+    "requestBody": "{\n  \"prompt\": \"{prompt}\",\n  \"model\": \"{model}\",\n  \"size\": \"{resolution}\"\n}",
+    "hasResultTransform": true,
+    "resultTransform": {
+      "engine": "handlebars",
+      "templateString": "![GenMagic image]({{data.[0].url}})"
+    }
+  },
+  "implementationType": "http",
+  "outputType": "render_markdown",
+  "overviewMarkdown": "## GenMagic image generation\n\nMake images inside TypingMind with any of GenMagic's 60+ image models (Nano Banana, GPT Image, FLUX, Seedream, Recraft and more), each with its price shown at genmagic.co/models.\n\nYou need a GenMagic account and API key; images are paid per image from your GenMagic balance (new verified accounts get a small starter credit). Your prompt is sent to GenMagic to make the image.\n\nSupport: hello@genmagic.co"
+}
