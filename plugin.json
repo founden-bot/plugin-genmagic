@@ -19,6 +19,11 @@
       "type": "enum",
       "values": [
         "",
+        "google/gemini-nano-banana-3",
+        "black-forest-labs/flux-3-1-image",
+        "bytedance-seed/seedream-5-5",
+        "recraft/recraft-v4.1-vector",
+        "recraft/recraft-v4.1-pro-vector",
         "recraft/recraft-v4.1-flash",
         "black-forest-labs/flux-3-image-klein",
         "openai/gpt-image-2.5-sunburst",
@@ -37,7 +42,6 @@
         "qwen/qwen-image-3",
         "krea/krea-2-medium",
         "black-forest-labs/flux.2-pro",
-        "recraft/recraft-v4-styles",
         "bytedance-seed/seedream-5-0-lite",
         "recraft/recraft-v4.1-utility",
         "recraft/recraft-v4.1",
@@ -57,7 +61,6 @@
         "bytedance-seed/seedream-5-0-pro",
         "qwen/qwen-image-2.1-pro",
         "black-forest-labs/flux-3-image",
-        "recraft/recraft-v4-styles-vector",
         "openai/gpt-image-1"
       ],
       "defaultValue": ""
